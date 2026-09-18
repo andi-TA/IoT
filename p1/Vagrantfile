@@ -1,1 +1,26 @@
-## recete
+Vagrant.configure("2") do |config|
+  config.vm.box = "generic/alpine318"
+
+  config.vm.define "atahiryS" do |atahiryS|
+    atahiryS.vm.hostname = "Serveratahiry-"
+    atahiryS.vm.network "private_network", ip: "192.168.56.110"
+    atahiryS.vm.provider "virtualbox" do |vb|
+      vb.memory = "512"
+      vb.cpus = 1
+      vb.name = "atahiry-"
+    end
+    # config.vm.provision "shell", path: "scripts/k3s.sh"
+  end
+
+  config.vm.define "nherimamSW" do |nherimamSW|
+    nherimamSW.vm.hostname = "ServerNherimam"
+    nherimamSW.vm.network "private_network", ip: "192.168.56.111"
+    nherimamSW.vm.provider "virtualbox" do |vb|
+      vb.memory = "512"
+      vb.cpus = 1
+      vb.name = "nherimam"
+    end
+    # config.vm.provision "shell", path: "scripts/k3s.sh"
+  end
+
+end

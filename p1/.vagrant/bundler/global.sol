@@ -1,0 +1,1 @@
+{"dependencies":[["ffi",["~> 1.0"]],["virtualbox",["= 0.8.6"]]],"checksum":"63f694f414ad9dcb6213759d3d1bd2157b970c5d6463fb0990ca2fcc7b5fc503","vagrant_version":"2.4.9"}
