@@ -1,15 +1,14 @@
 Vagrant.configure("2") do |config|
-  config.vm.box = "generic/alpine318"
+  config.vm.box = "debian/bookworm64"
 
   config.vm.define "atahiryS" do |atahiryS|
-    atahiryS.vm.hostname = "Serveratahiry-"
+    atahiryS.vm.hostname = "Serveratahiry"
     atahiryS.vm.network "private_network", ip: "192.168.56.110"
     atahiryS.vm.provider "virtualbox" do |vb|
       vb.memory = "512"
       vb.cpus = 1
-      vb.name = "atahiry-"
     end
-    # config.vm.provision "shell", path: "scripts/k3s.sh"
+    config.vm.provision "shell", path: "scripts/k3s_cm.sh"
   end
 
   config.vm.define "nherimamSW" do |nherimamSW|
@@ -18,9 +17,8 @@ Vagrant.configure("2") do |config|
     nherimamSW.vm.provider "virtualbox" do |vb|
       vb.memory = "512"
       vb.cpus = 1
-      vb.name = "nherimam"
     end
-    # config.vm.provision "shell", path: "scripts/k3s.sh"
+    # config.vm.provision "shell", path: "scripts/k3s_am.sh"
   end
 
 end
