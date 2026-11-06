@@ -1,12 +1,13 @@
 Vagrant.configure("2") do |config|
   config.vm.box = "debian/bookworm64"
+
   config.vm.define "atahiry-S" do |control|
     control.vm.hostname = "atahiry-S"
-    control.vm.network "private_network", ip: "192.168.56.11"
+    control.vm.network "private_network", ip: "192.168.56.110"
     control.vm.provider "virtualbox" do |vb|
       vb.memory = "2048"
       vb.cpus = 1
     end
-    control.vm.provision "shell", path: "script/app.sh"
+    control.vm.provision "shell", path: "scripts/app.sh"
   end
 end
