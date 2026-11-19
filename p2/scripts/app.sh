@@ -35,13 +35,9 @@ if ! grep -q "export KUBECONFIG=" $TARGET_HOME/.bashrc; then
   echo 'export KUBECONFIG=$HOME/.kube/config' >> $TARGET_HOME/.bashrc
 fi
 
-until [ -f /vagrant/confs/app.yaml ]; do
-  echo "file /vagrant/confs/app.yaml not found, new attempt in 5s..."
-  sleep 5
-done
-
 deploy() {
   echo "############## DEPLOYMENT ##############"
+
   kubectl apply -f /vagrant/confs/app.yaml
   kubectl rollout status deployment/app1 --timeout=120s
   kubectl rollout status deployment/app2 --timeout=120s
