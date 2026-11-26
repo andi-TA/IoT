@@ -19,11 +19,17 @@ spec:
           volumeMounts:
             - name: html
               mountPath: /usr/share/nginx/html
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
       volumes:
         - name: html
           hostPath:
             path: /vagrant/confs/www
             type: Directory
+
 ---
 
 apiVersion: v1
@@ -45,7 +51,6 @@ kind: Deployment
 metadata:
   name: app2
 spec:
-  replicas: 3
   selector:
     matchLabels:
       app: app2
@@ -56,9 +61,22 @@ spec:
     spec:
       containers:
         - name: app2
-          image: traefik/whoami
+          image: nginx:stable
           ports:
             - containerPort: 80
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+      volumes:
+        - name: html
+          hostPath:
+            path: /vagrant/confs/www
+            type: Directory
 
 ---
 
@@ -94,7 +112,11 @@ spec:
           image: nginx:stable
           ports:
             - containerPort: 80
-
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
 ---
 
 apiVersion: v1
