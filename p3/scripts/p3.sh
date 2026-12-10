@@ -13,7 +13,6 @@ if ! command -v k3d &> /dev/null; then
     echo "k3d could not be found, installing..."
     curl -s https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh | bash
 else
-    v = k3d --version
-    echo "k3d is already installed. Version: $v"
+    echo "k3d is already installed"
 fi
 
