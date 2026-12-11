@@ -16,3 +16,11 @@ else
     echo "k3d is already installed"
 fi
 
+# Linux
+if ! command -v kubectl &> /dev/null; then
+    echo "kubectl could not be found, installing..."
+    curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+    sudo install -m 0755 kubectl /usr/local/bin/kubectl
+else
+    echo "kubectl is already installed"
+fi
